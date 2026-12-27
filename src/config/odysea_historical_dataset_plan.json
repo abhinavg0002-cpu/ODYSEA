@@ -1,0 +1,74 @@
+{
+  "project": "OdySEA",
+  "historical_validation_target": "43rd ISEA 2023-24",
+  "historical_replay_principle": "Use environmental observations/reanalysis aligned to the voyage window; do not use cache time=0 as a proxy for an entire multi-day leg.",
+  "datasets": [
+    {
+      "role": "sea_ice_concentration_primary",
+      "dataset_id": "SEAICE_ANT_PHY_AUTO_L3_NRT_011_012",
+      "provider": "Copernicus Marine / DMI",
+      "resolution": "1 km",
+      "time_rule": "Daily values spanning the whole leg window",
+      "preferred_43rd_leg1": "2023-12-23 through 2024-01-16",
+      "preferred_43rd_leg2": "late Feb through early Mar 2024; use exact ship timestamps when available",
+      "preferred_43rd_leg3": "mid/late Mar 2024; use exact return timestamps when available"
+    },
+    {
+      "role": "sea_ice_concentration_backup",
+      "dataset_id": "OSI-SAF global Antarctic SSMIS/AMSR2 daily sea-ice concentration",
+      "provider": "EUMETSAT OSI SAF",
+      "time_rule": "Same dates as primary; use as cross-check/quality fallback"
+    },
+    {
+      "role": "ocean_currents_historical",
+      "dataset_id": "GLOBAL_MULTIYEAR_PHY_001_030",
+      "provider": "Copernicus Marine / GLORYS12V1",
+      "resolution": "1/12 degree (~0.083\u00b0), daily",
+      "time_rule": "Same leg window; prefer exact dates aligned to voyage"
+    },
+    {
+      "role": "ocean_currents_higher_frequency",
+      "dataset_id": "GLOBAL_ANALYSISFORECAST_PHY_001_024 / cmems_mod_glo_phy-cur_anfc_0.083deg_PT6H-i",
+      "provider": "Copernicus Marine",
+      "resolution": "0.083\u00b0, 6-hourly currents",
+      "time_rule": "Use for dates within product temporal coverage; particularly valuable around the route segment"
+    },
+    {
+      "role": "weather_historical",
+      "dataset_id": "ERA5 hourly single levels",
+      "provider": "ECMWF / Copernicus C3S",
+      "resolution": "0.25\u00b0 grid, hourly",
+      "time_rule": "Same leg window; subset wind, pressure and wave-driving variables"
+    },
+    {
+      "role": "icebergs_primary_historical",
+      "dataset_id": "BYU/NIC Antarctic Iceberg Tracking Database v8.0",
+      "provider": "BYU Scatterometer Climate Record Pathfinder / NIC",
+      "time_rule": "Use historical positions closest to each route timestamp; interpolate only as an explicitly modelled step"
+    },
+    {
+      "role": "icebergs_operational_validation",
+      "dataset_id": "USNIC Antarctic iceberg products",
+      "provider": "U.S. National Ice Center",
+      "time_rule": "Historical chart/track dates matching the voyage window for validation; current data for operational mode"
+    },
+    {
+      "role": "static_navigation_context",
+      "dataset_id": "Antarctic coastline + bathymetry",
+      "provider": "GEBCO/Copernicus or equivalent validated static layer",
+      "time_rule": "Current/static"
+    }
+  ],
+  "replay_route_method": {
+    "geometry_environment": "Median sea-ice concentration over the configured leg window for the first static graph pass",
+    "dynamic_upgrade_path": "Later sample the time-varying fields along the provisional route and rerun affected segments for true temporal routing",
+    "endpoint_policy": "Route to a grid-supported seaward approach point; keep inland Maitri station as a reference marker"
+  },
+  "verified_43rd_isea_events": [
+    "Cape Town departure: 2023-12-23 (PIB/MoES/NCPOR)",
+    "Antarctic waters entered: 2024-01-03 17:55 UTC (PIB/MoES/NCPOR)",
+    "Larsemann Hills/Bharati arrival: 2024-01-16 (NRSC participation report; also consistent with contemporaneous reporting)",
+    "Maitri arrival: beginning of March 2024 (FESCO/PolarJournal contemporaneous report)"
+  ],
+  "important_note": "The exact 43rd ISEA Bharati->Maitri sailing timestamp and full AIS track were not verified from an official public source in this pass; the configuration therefore marks that window approximate rather than inventing an exact date."
+}

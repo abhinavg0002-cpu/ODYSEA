@@ -1,0 +1,23 @@
+/* OdySea: minimal global reset.
+   The Vite starter styles (fixed 1126px #root, centred text, light theme) were removed on purpose.
+   All real styling lives in App.css. */
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #0a1628;
+  color-scheme: dark;
+}
+
+#root {
+  display: block;
+  max-width: none;
+  text-align: left;
+  border: 0;
+}
